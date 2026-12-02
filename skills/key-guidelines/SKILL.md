@@ -4,7 +4,8 @@ description: |
   Core development principles and standards for consistent, high-quality code.
   Automatically applies DRY, KISS, YAGNI, SOLID, TDD, and micro-commit methodologies.
 ---
-## Key Guidelines (coding & documentation tasks)
+
+# Key Guidelines
 
 - Follow **DRY / KISS / YAGNI / SOLID / SoC**
   - YAGNI note: Extract methods/functions only when there's a concrete need for reuse, not in anticipation of it
@@ -24,4 +25,3 @@ description: |
   - Avoid **TOCTOU**: don't separate check from use; make them one atomic step (O_EXCL / fd-based ops / conditional UPDATE / unique constraint / row lock such as SELECT ... FOR UPDATE / compare-and-swap) instead of check-then-act. A transaction alone does not prevent it at the default isolation level
 - **Documentation**: Keep technical documentation in `docs/` directory
 - **Version Control**: Follow conventional commit messages and branching strategy
-
