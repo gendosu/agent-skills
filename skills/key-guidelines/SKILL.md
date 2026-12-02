@@ -4,26 +4,24 @@ description: |
   Core development principles and standards for consistent, high-quality code.
   Automatically applies DRY, KISS, YAGNI, SOLID, TDD, and micro-commit methodologies.
 ---
+## Key Guidelines (coding & documentation tasks)
 
-# Key Guidelines
-
-## Model Selection
-
-When the host agent supports model selection for this task, prefer a low-cost, fast model from those available in that environment, provided it can perform the task reliably. Use the host's documented model identifiers and selection mechanism; do not assume a particular provider or invent model names or parameters. Respect explicit user and project model settings. If model selection is unavailable or no suitable alternative is known, keep the current model. Applying these guidelines to an ongoing development task does not require switching models or launching a sub-agent.
-
-## Design Principles
-- **DRY (Don't Repeat Yourself)**: Avoid code duplication
-- **KISS (Keep It Simple, Stupid)**: Keep designs and code simple
-- **YAGNI (You Ain't Gonna Need It)**: Don't implement features until actually needed. Extract methods/functions only when there's a concrete need for reuse, not in anticipation of it
-- **SOLID Principles**: Single Responsibility, Open/Closed, Liskov Substitution, Interface Segregation, Dependency Inversion
-- **SoC (Separation of Concerns)**: Separate system by concerns (UI, business logic, data access, etc.)
-
-## Development Methodology
+- Follow **DRY / KISS / YAGNI / SOLID / SoC**
+  - YAGNI note: Extract methods/functions only when there's a concrete need for reuse, not in anticipation of it
 - **TDD Approach**: Use TDD methodology (Kent Beck style) to break down tasks during execution
 - **Micro-commits**: One change per commit, strictly follow test-driven change cycles (Lucas Rocha's micro-commit methodology)
-
-## Quality & Standards
 - **Code Quality**: Run linters and type checkers before committing
+- Keep code comments to a minimum
+  - When you do write one, include only information that cannot be recovered from the code
+  - When changing code, remove existing comments related to the changed area that are clearly unnecessary
+- What goes where:
+  - Code: How
+  - Test code: What
+  - Commit log: Why
+  - Code comments: Why not
 - **Security**: Always follow security guidelines and scan for vulnerabilities
+  - **Secure by Design**: build with security countermeasures in mind from the design stage, not bolted on afterward
+  - Avoid **TOCTOU**: don't separate check from use; make them one atomic step (O_EXCL / fd-based ops / conditional UPDATE / unique constraint / row lock such as SELECT ... FOR UPDATE / compare-and-swap) instead of check-then-act. A transaction alone does not prevent it at the default isolation level
 - **Documentation**: Keep technical documentation in `docs/` directory
 - **Version Control**: Follow conventional commit messages and branching strategy
+
