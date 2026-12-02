@@ -9,6 +9,16 @@ For older versions, see [CHANGELOG-2.x.md](./CHANGELOG-2.x.md) and [CHANGELOG-1.
 
 ## [Unreleased]
 
+## [6.0.3] - 2026-12-02
+
+### Changed
+
+- **key-guidelines**: Aligned the skill with the shared global coding guidelines. Condensed design principles (DRY / KISS / YAGNI / SOLID / SoC) into a single item, added a code comment policy and a "what goes where" mapping (code: How / tests: What / commit log: Why / comments: Why not), and added Secure by Design and TOCTOU guidance under Security.
+
+### Removed
+
+- **key-guidelines**: Removed the Model Selection section.
+
 ## [6.0.2] - 2026-09-22
 
 ### Fixed
